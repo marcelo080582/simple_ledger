@@ -52,33 +52,11 @@ module LedgerTransactions
       debit_total == credit_total
     end
 
-    def normalized_entries
-      entries_attributes.map do |entry|
-        {
-          account_id: entry[:account_id].to_i,
-          direction: entry[:direction],
-          amount_cents: entry[:amount_cents].to_i
-        }
-      end.sort_by do |entry|
-        [
-          entry[:account_id],
-          entry[:direction],
-          entry[:amount_cents]
-        ]
-      end
-    end
-
-    def signature_payload
-      {
-        name: name,
-        entries: normalized_entries
-      }
-    end
-
     def transaction_signature
-      @transaction_signature ||= Digest::SHA256.hexdigest(
-        signature_payload.to_json
-      )
+      SignatureGenerator.new(
+        name: name,
+        entries: entries_attributes
+      ).call
     end
 
     def create_entries!(ledger_transaction)
