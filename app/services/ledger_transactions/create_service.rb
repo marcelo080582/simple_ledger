@@ -1,5 +1,3 @@
-require "digest"
-
 module LedgerTransactions
   class CreateService
     DUPLICATE_WINDOW = 60.seconds

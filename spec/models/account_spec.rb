@@ -29,7 +29,7 @@ RSpec.describe Account, type: :model do
 
     context "when account direction is debit" do
       let(:account) do
-        Account.create!(
+        described_class.create!(
           name: "Cash",
           direction: "debit"
         )
@@ -56,7 +56,7 @@ RSpec.describe Account, type: :model do
 
     context "when account direction is credit" do
       let(:account) do
-        Account.create!(
+        described_class.create!(
           name: "Revenue",
           direction: "credit"
         )
